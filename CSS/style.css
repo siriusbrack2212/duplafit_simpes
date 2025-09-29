@@ -1,0 +1,216 @@
+/* Reset Básico e Estilos Globais */
+:root {
+    --primary-color: #007BFF;
+    --match-color: #2DBB7C;
+    --reject-color: #FF4B5C;
+    --warning-color: #FFC107;
+    --background-color: #f4f4f8;
+    --card-background: #FFFFFF;
+    --text-color: #333;
+    --border-radius: 12px;
+    --whatsapp-bg: #E5DDD5;
+    --sent-bg: #DCF8C6;
+    --received-bg: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Helvetica Neue', 'Roboto', sans-serif;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    padding-top: 60px; /* Espaço para header */
+    padding-bottom: 70px; /* Espaço para a barra de navegação inferior */
+}
+
+/* Header Superior Simplificado */
+header {
+    background-color: var(--card-background);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+header nav {
+    display: flex;
+    justify-content: center; /* Centraliza o título */
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 60px;
+    padding: 0 20px;
+    position: relative;
+}
+header .logo {
+    color: var(--primary-color);
+    font-size: 22px;
+    font-weight: bold;
+}
+header .nav-icon {
+    position: absolute;
+    left: 20px;
+    color: #888;
+    text-decoration: none;
+}
+
+
+/* --- BARRA DE NAVEGAÇÃO INFERIOR --- */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background-color: var(--card-background);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #999;
+    transition: color 0.2s;
+}
+.nav-item .material-icons {
+    font-size: 28px;
+    margin-bottom: 2px;
+}
+.nav-item span {
+    font-size: 12px;
+}
+.nav-item:hover {
+    color: var(--primary-color);
+}
+.nav-item.active {
+    color: var(--primary-color);
+}
+
+/* --- ESTILOS DA PÁGINA PRINCIPAL (SWIPE) --- */
+.main-container { padding: 20px; display: flex; flex-direction: column; align-items: center; height: calc(100vh - 130px); justify-content: center; }
+.card-container { width: 100%; max-width: 350px; height: 500px; position: relative; margin-bottom: 20px; flex-shrink: 0; }
+
+/* ================== A CORREÇÃO ESTÁ AQUI ================== */
+.card {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    position: relative; /* ESSA LINHA É A CHAVE PARA O POSICIONAMENTO */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: white;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    cursor: grab;
+    user-select: none;
+}
+/* ========================================================== */
+
+.card.dragging { transition: none; }
+.card::after { content: ''; position: absolute; bottom: 0; width: 100%; height: 50%; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); }
+.card-info { padding: 20px; z-index: 2; }
+.card-info h2 { font-size: 28px; margin-bottom: 5px; }
+.card-info p { font-size: 16px; font-weight: 300; margin-bottom: 10px; }
+.card-gym { display: flex; align-items: center; font-size: 14px; font-weight: 500; background-color: rgba(0, 0, 0, 0.3); padding: 5px 10px; border-radius: 20px; max-width: fit-content; }
+.card-gym .material-icons { font-size: 16px; margin-right: 5px; }
+.swipe-indicator { position: absolute; top: 40px; padding: 10px 20px; border: 4px solid; border-radius: 10px; font-size: 32px; font-weight: bold; text-transform: uppercase; opacity: 0; transition: opacity 0.2s ease-in-out; z-index: 3; }
+.swipe-indicator.like { color: var(--match-color); border-color: var(--match-color); left: 20px; transform: rotate(-15deg); }
+.swipe-indicator.nope { color: var(--reject-color); border-color: var(--reject-color); right: 20px; transform: rotate(15deg); }
+.actions { display: flex; justify-content: center; gap: 30px; }
+.action-btn { width: 70px; height: 70px; border-radius: 50%; border: 1px solid #ddd; background-color: var(--card-background); cursor: pointer; display: flex; justify-content: center; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: transform 0.2s; }
+.action-btn:hover { transform: scale(1.1); }
+.action-btn .material-icons { font-size: 36px; }
+.reject-btn .material-icons { color: var(--reject-color); }
+.match-btn .material-icons { color: var(--match-color); }
+.end-message { text-align: center; color: #777; font-size: 18px; padding: 20px; }
+/* --- ESTILOS DA PÁGINA DE PERFIL --- */
+.profile-container { padding: 20px; max-width: 600px; margin: 20px auto; }
+.profile-form { background-color: var(--card-background); padding: 25px; border-radius: var(--border-radius); box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+.profile-picture { text-align: center; margin-bottom: 20px; }
+.profile-picture img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-bottom: 10px; }
+.change-photo-btn { border: none; background: none; color: var(--primary-color); cursor: pointer; font-weight: bold; }
+.profile-form label { display: block; margin-top: 15px; margin-bottom: 5px; font-weight: bold; color: #555; }
+.profile-form input, .profile-form textarea, .profile-form select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; }
+.availability { display: flex; gap: 15px; align-items: center; }
+.save-btn { width: 100%; padding: 15px; background-color: var(--primary-color); color: white; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; margin-top: 25px; }
+/* --- ESTILOS DA PÁGINA DE PLANOS --- */
+.planos-container { padding: 20px; max-width: 960px; margin: 20px auto; }
+.planos-header { text-align: center; margin-bottom: 40px; }
+.planos-header h2 { font-size: 28px; margin-bottom: 10px; }
+.planos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+.plano-card { background: var(--card-background); border-radius: var(--border-radius); padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center; position: relative; border: 2px solid transparent; }
+.plano-card.popular { border-color: var(--primary-color); }
+.popular-badge { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background-color: var(--primary-color); color: white; padding: 5px 15px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+.plano-card h2 { font-size: 24px; margin-bottom: 15px; }
+.preco { font-size: 36px; font-weight: bold; margin-bottom: 20px; }
+.preco .periodo { font-size: 14px; font-weight: normal; color: #777; }
+.plano-card ul { list-style: none; text-align: left; margin-bottom: 30px; }
+.plano-card ul li { display: flex; align-items: center; margin-bottom: 10px; }
+.plano-card ul li .material-icons { margin-right: 10px; }
+.plano-card ul li .material-icons.check { color: var(--match-color); }
+.plano-card ul li .material-icons.close { color: var(--reject-color); }
+.btn-plano { width: 100%; padding: 15px; border: none; border-radius: 8px; background-color: var(--primary-color); color: white; font-size: 16px; font-weight: bold; cursor: pointer; transition: background-color 0.2s; }
+.btn-plano:hover { background-color: #0056b3; }
+.btn-plano.disabled { background-color: #ccc; cursor: default; }
+/* --- ESTILOS DA PÁGINA DE COACHES --- */
+.coaches-container { padding: 20px; max-width: 1200px; margin: 20px auto; }
+.coaches-filtros { display: flex; gap: 15px; margin-bottom: 30px; flex-wrap: wrap; }
+.coaches-filtros select, .coaches-filtros input { padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; flex: 1; min-width: 200px; }
+.coaches-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+.coach-card { background: var(--card-background); border-radius: var(--border-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center; padding: 25px; }
+.coach-card img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-bottom: 15px; border: 4px solid var(--primary-color); }
+.coach-card h3 { font-size: 22px; margin-bottom: 5px; }
+.coach-card h4 { font-size: 14px; font-weight: normal; color: var(--primary-color); margin-bottom: 10px; }
+.coach-card .rating { color: var(--warning-color); margin-bottom: 15px; }
+.coach-card p { font-size: 15px; line-height: 1.5; color: #555; margin-bottom: 20px; }
+.btn-coach { width: 100%; padding: 12px; border: none; border-radius: 8px; background-color: var(--match-color); color: white; font-size: 16px; font-weight: bold; cursor: pointer; }
+/* --- ESTILOS DA PÁGINA DE MATCHES (CHAT) --- */
+.chat-container { display: flex; height: calc(100vh - 130px); background-color: var(--card-background); }
+.chat-sidebar { width: 35%; max-width: 400px; min-width: 300px; border-right: 1px solid #ddd; display: flex; flex-direction: column; }
+.sidebar-header { padding: 10px 15px; background-color: #f6f6f6; border-bottom: 1px solid #ddd; }
+.sidebar-header input { width: 100%; padding: 8px 12px; border-radius: 20px; border: none; background-color: #fff; }
+.chat-list { flex: 1; overflow-y: auto; }
+.chat-list-item { display: flex; padding: 12px 15px; cursor: pointer; border-bottom: 1px solid #f0f0f0; text-decoration: none; color: inherit; }
+.chat-list-item:hover { background-color: #f5f5f5; }
+.chat-list-item.active { background-color: #e9e9e9; }
+.chat-list-item img { width: 50px; height: 50px; border-radius: 50%; margin-right: 15px; }
+.chat-item-details { flex: 1; overflow: hidden; }
+.chat-item-header { display: flex; justify-content: space-between; align-items: center; }
+.chat-item-header h3 { font-size: 16px; font-weight: 500;}
+.chat-item-time { font-size: 12px; color: #888; }
+.chat-item-preview { font-size: 14px; color: #555; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chat-window { flex: 1; display: flex; flex-direction: column; background-color: var(--whatsapp-bg); }
+.chat-header { display: flex; align-items: center; padding: 10px 15px; background-color: #f6f6f6; border-bottom: 1px solid #ddd; }
+.chat-header img { width: 40px; height: 40px; border-radius: 50%; margin-right: 15px; }
+.chat-header h3 { font-size: 18px; font-weight: 500; }
+.chat-messages { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.message { max-width: 70%; padding: 8px 12px; border-radius: 8px; line-height: 1.4; }
+.message.sent { background-color: var(--sent-bg); align-self: flex-end; }
+.message.received { background-color: var(--received-bg); align-self: flex-start; }
+.chat-input-area { display: flex; padding: 10px 20px; background-color: #f0f0f0; align-items: center; }
+.chat-input-area input { flex: 1; padding: 10px 15px; border: none; border-radius: 20px; margin-right: 10px; }
+.chat-input-area button { background: var(--primary-color); border: none; color: white; width: 45px; height: 45px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+/* --- RESPONSIVIDADE --- */
+.chat-back-button { display: none; }
+@media (max-width: 768px) {
+    .chat-container { position: relative; overflow: hidden; height: calc(100vh - 130px); }
+    .chat-sidebar, .chat-window { width: 100%; height: 100%; position: absolute; top: 0; transition: transform 0.3s ease-in-out; }
+    .chat-sidebar { left: 0; z-index: 2; }
+    .chat-window { left: 100%; z-index: 1; }
+    .chat-container.chat-active .chat-sidebar { transform: translateX(-100%); }
+    .chat-container.chat-active .chat-window { transform: translateX(-100%); }
+    .chat-back-button { display: block; background: none; border: none; color: #333; margin-right: 15px; cursor: pointer; }
+}

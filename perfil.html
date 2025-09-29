@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Perfil - Dupla Fit</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav><h1 class="logo">Meu Perfil</h1></nav>
+    </header>
+
+    <main class="profile-container">
+        <div class="profile-form">
+            <div class="profile-picture">
+                <img src="https://via.placeholder.com/150" alt="Foto de Perfil">
+                <button class="change-photo-btn">Alterar Foto</button>
+            </div>
+            <form>
+                <label for="name">Nome</label>
+                <input type="text" id="name" name="name" value="Seu Nome">
+
+                <label for="bio">Biografia Curta</label>
+                <textarea id="bio" name="bio" rows="3">Foco em musculação e cardio. Procuro alguém para treinar junto e manter a motivação!</textarea>
+                
+                <label for="gym">Sua Academia</label>
+                <input type="text" id="gym" name="gym" value="Smart Fit - Paulista">
+
+                <label for="workout-style">Estilo de Treino</label>
+                <select id="workout-style" name="workout-style">
+                    <option value="musculacao">Musculação</option>
+                    <option value="crossfit">Crossfit</option>
+                    <option value="funcional">Funcional</option>
+                    <option value="corrida">Corrida</option>
+                    <option value="calistenia">Calistenia</option>
+                </select>
+
+                <label>Disponibilidade</label>
+                <div class="availability">
+                    <input type="checkbox" id="manha" name="disponibilidade" value="manha" checked>
+                    <label for="manha">Manhã</label>
+                    <input type="checkbox" id="tarde" name="disponibilidade" value="tarde">
+                    <label for="tarde">Tarde</label>
+                    <input type="checkbox" id="noite" name="disponibilidade" value="noite" checked>
+                    <label for="noite">Noite</label>
+                </div>
+                <button type="submit" class="save-btn">Salvar Alterações</button>
+            </form>
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <i class="material-icons">home</i>
+            <span>Início</span>
+        </a>
+        <a href="matches.html" class="nav-item">
+            <i class="material-icons">forum</i>
+            <span>Duplas</span>
+        </a>
+        <a href="coaches.html" class="nav-item">
+            <i class="material-icons">sports</i>
+            <span>Coaches</span>
+        </a>
+        <a href="planos.html" class="nav-item">
+            <i class="material-icons">workspace_premium</i>
+            <span>Planos</span>
+        </a>
+        <a href="perfil.html" class="nav-item active"> <i class="material-icons">person</i>
+            <span>Perfil</span>
+        </a>
+    </nav>
+</body>
+</html>

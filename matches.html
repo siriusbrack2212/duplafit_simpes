@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minhas Duplas - Dupla Fit</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav><h1 class="logo">Minhas Duplas</h1></nav>
+    </header>
+
+    <main class="chat-container">
+        <aside class="chat-sidebar">
+            <div class="sidebar-header">
+                <input type="text" placeholder="Buscar dupla...">
+            </div>
+            <div class="chat-list">
+                <a href="#" class="chat-list-item" data-name="Ana Clara" data-img="https://i.pravatar.cc/150?img=47">
+                    <img src="https://i.pravatar.cc/150?img=47" alt="Foto">
+                    <div class="chat-item-details">
+                        <div class="chat-item-header"><h3>Ana Clara</h3><span class="chat-item-time">10:40</span></div>
+                        <p class="chat-item-preview">Vamos treinar amanhã?</p>
+                    </div>
+                </a>
+                <a href="#" class="chat-list-item" data-name="Carlos Souza" data-img="https://i.pravatar.cc/150?img=32">
+                    <img src="https://i.pravatar.cc/150?img=32" alt="Foto">
+                    <div class="chat-item-details">
+                        <div class="chat-item-header"><h3>Carlos Souza</h3><span class="chat-item-time">Ontem</span></div>
+                        <p class="chat-item-preview">Combinado! Foco no leg day.</p>
+                    </div>
+                </a>
+            </div>
+        </aside>
+
+        <section class="chat-window">
+            <div class="chat-header">
+                <button class="chat-back-button"><i class="material-icons">arrow_back</i></button>
+                <img id="chat-active-img" src="https://i.pravatar.cc/150?img=47" alt="Foto do Match">
+                <h3 id="chat-active-name">Ana Clara</h3>
+            </div>
+            <div class="chat-messages">
+                <div class="message received"><span>Vamos treinar amanhã?</span></div>
+                <div class="message sent"><span>Claro! Mesmo horário?</span></div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" placeholder="Digite uma mensagem">
+                <button><i class="material-icons">send</i></button>
+            </div>
+        </section>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <i class="material-icons">home</i>
+            <span>Início</span>
+        </a>
+        <a href="matches.html" class="nav-item active"> <i class="material-icons">forum</i>
+            <span>Duplas</span>
+        </a>
+        <a href="coaches.html" class="nav-item">
+            <i class="material-icons">sports</i>
+            <span>Coaches</span>
+        </a>
+        <a href="planos.html" class="nav-item">
+            <i class="material-icons">workspace_premium</i>
+            <span>Planos</span>
+        </a>
+        <a href="perfil.html" class="nav-item">
+            <i class="material-icons">person</i>
+            <span>Perfil</span>
+        </a>
+    </nav>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.querySelector('.chat-container');
+            const chatListItems = document.querySelectorAll('.chat-list-item');
+            const backButton = document.querySelector('.chat-back-button');
+            const activeChatName = document.getElementById('chat-active-name');
+            const activeChatImg = document.getElementById('chat-active-img');
+
+            chatListItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const name = item.dataset.name;
+                    const img = item.dataset.img;
+                    activeChatName.textContent = name;
+                    activeChatImg.src = img;
+                    container.classList.add('chat-active');
+                });
+            });
+
+            if (backButton) {
+                backButton.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    container.classList.remove('chat-active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
